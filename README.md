@@ -44,8 +44,9 @@ Default settings in `Perfect_2.slx`: cell size 0.025 m, wind speed 2 m/s blowing
 ## Requirements
 
 - MATLAB R2024b with Simulink (the models were saved in R2024b, so older releases may not open them).
-- Stage 1 also needs the Vehicle Dynamics Blockset (vehicle body block) and the Fuzzy Logic Toolbox (to read `GasSteer.fis`).
-- Stage 2 scripts need no extra toolbox.
+- Vehicle Dynamics Blockset, which supplies the Vehicle Body 3DOF block used by both models.
+- Fuzzy Logic Toolbox, only if you want to open or edit `GasSteer.fis` in the Fuzzy Logic Designer.
+- The stage 2 scripts (`gasSolve.m`, `gasFuzzySteer.m` and the others) need no extra toolbox.
 
 ## How to run
 
@@ -60,7 +61,7 @@ Default settings in `Perfect_2.slx`: cell size 0.025 m, wind speed 2 m/s blowing
 | 2 | Spiral: circle outward, growing the radius by 0.2 m every 5 s |
 | 3 | Wind with bends: head upwind, bending 60 degrees either side every 5 s |
 
-5. Watch the **Rover View** figure: it shows the gas plume, the wind arrow, the rover's path and its live readings. The distance line turns green when the rover is within 15 % of the start distance of the leak.
+5. Watch the **Rover View** figure: it shows the gas plume, the wind arrow, the rover's path and its live readings. The distance line turns green once the distance error drops below 15 %.
 
 To try other conditions, change the values in the `InitFcn` callback (wind speed `U`, wind direction `thW`, spreading `K`, leak position `xs`, `ys`) and run again. Keep the cell size `dx` at or below 2K/U, or `gasSolve.m` will report an error.
 
